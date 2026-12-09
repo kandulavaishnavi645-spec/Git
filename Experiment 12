@@ -1,0 +1,96 @@
+
+#include <iostream>
+using namespace std;
+
+// Base Class
+class Student
+{
+public:
+    int roll;
+
+    void getRoll()
+    {
+        cout << "Enter Roll Number: ";
+        cin >> roll;
+    }
+};
+
+// Virtual Inheritance
+class Test : virtual public Student
+{
+public:
+    int marks;
+
+    void getMarks()
+    {
+        cout << "Enter Marks: ";
+        cin >> marks;
+    }
+};
+
+class Sports : virtual public Student
+{
+public:
+    int score;
+
+    void getScore()
+    {
+        cout << "Enter Sports Score: ";
+        cin >> score;
+    }
+};
+
+// Hybrid Inheritance
+class Result : public Test, public Sports
+{
+public:
+    void display()
+    {
+        cout << "\nRoll Number: " << roll;
+        cout << "\nMarks: " << marks;
+        cout << "\nSports Score: " << score;
+        cout << "\nTotal: " << marks + score;
+    }
+};
+
+// Scope Resolution Operator
+class A
+{
+public:
+    void show()
+    {
+        cout << "\nClass A Function";
+    }
+};
+
+class B
+{
+public:
+    void show()
+    {
+        cout << "\nClass B Function";
+    }
+};
+
+class C : public A, public B
+{
+};
+
+int main()
+{
+    Result r;
+
+    r.getRoll();
+    r.getMarks();
+    r.getScore();
+
+    r.display();
+
+    C obj;
+
+    cout << "\n\nResolving Ambiguity:";
+    obj.A::show();
+    obj.B::show();
+
+    return 0;
+}
