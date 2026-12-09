@@ -1,0 +1,51 @@
+
+#include <iostream>
+using namespace std;
+
+// Function Template for Maximum
+template <class T>
+T maximum(T a, T b)
+{
+    return (a > b) ? a : b;
+}
+
+// Function Template for Minimum
+template <class T>
+T minimum(T a, T b)
+{
+    return (a < b) ? a : b;
+}
+
+// Function Template for Swapping
+template <class T>
+void swapValues(T &a, T &b)
+{
+    T temp = a;
+    a = b;
+    b = temp;
+}
+
+int main()
+{
+    int a = 10, b = 20;
+
+    cout << "Integer Values:";
+    cout << "\nMaximum = " << maximum(a, b);
+    cout << "\nMinimum = " << minimum(a, b);
+
+    swapValues(a, b);
+
+    cout << "\nAfter Swapping: " << a << " " << b;
+
+    float x = 5.5, y = 2.5;
+
+    cout << "\n\nFloat Values:";
+    cout << "\nMaximum = " << maximum(x, y);
+    cout << "\nMinimum = " << minimum(x, y);
+
+    swapValues(x, y);
+
+    cout << "\nAfter Swapping: " << x << " " << y;
+
+    return 0;
+}
