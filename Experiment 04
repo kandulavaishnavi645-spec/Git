@@ -1,0 +1,69 @@
+
+#include <iostream>
+using namespace std;
+
+class Product
+{
+    int id;
+    string name;
+    float price;
+    int sales[3];
+
+public:
+    void accept()
+    {
+        cout << "\nEnter Product ID: ";
+        cin >> id;
+
+        cout << "Enter Product Name: ";
+        cin >> name;
+
+        cout << "Enter Price: ";
+        cin >> price;
+
+        cout << "Enter sales for 3 months: ";
+
+        for(int i = 0; i < 3; i++)
+        {
+            cin >> sales[i];
+        }
+    }
+
+    void display()
+    {
+        int total = 0;
+
+        for(int i = 0; i < 3; i++)
+        {
+            total = total + sales[i];
+        }
+
+        cout << "\nProduct ID: " << id;
+        cout << "\nProduct Name: " << name;
+        cout << "\nPrice: " << price;
+        cout << "\nTotal Quantity Sold: " << total;
+        cout << "\nTotal Bill: " << total * price;
+        cout << "\n";
+    }
+};
+
+int main()
+{
+    Product p[2];
+
+    cout << "Enter details of 2 products:\n";
+
+    for(int i = 0; i < 2; i++)
+    {
+        p[i].accept();
+    }
+
+    cout << "\nProduct Details:\n";
+
+    for(int i = 0; i < 2; i++)
+    {
+        p[i].display();
+    }
+
+    return 0;
+}
