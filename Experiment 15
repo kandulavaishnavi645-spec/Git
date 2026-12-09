@@ -1,0 +1,61 @@
+
+#include <iostream>
+using namespace std;
+
+// Pointers to Objects and This Pointer
+class Student
+{
+    int roll;
+    string name;
+
+public:
+    void setData(int roll, string name)
+    {
+        this->roll = roll;
+        this->name = name;
+    }
+
+    void display()
+    {
+        cout << "\nRoll Number: " << roll;
+        cout << "\nName: " << name;
+    }
+};
+
+// Abstract Class
+class Shape
+{
+public:
+    virtual void area() = 0;
+};
+
+// Derived Class
+class Circle : public Shape
+{
+public:
+    void area()
+    {
+        int r = 5;
+        cout << "\nArea of Circle: " << 3.14 * r * r;
+    }
+};
+
+int main()
+{
+    Student s;
+
+    // Pointer to Object
+    Student *ptr = &s;
+
+    // Using This Pointer
+    ptr->setData(101, "Rahul");
+    ptr->display();
+
+    // Abstract Class and Pure Virtual Function
+    Circle c;
+
+    Shape *p = &c;
+    p->area();
+
+    return 0;
+}
